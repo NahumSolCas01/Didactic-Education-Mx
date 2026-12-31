@@ -190,15 +190,15 @@
   function guajardo() {
     const plumas = Array.from({ length: 9 }, (_, i) => { const a = -76 + i * 19; return `<g transform="rotate(${a} 120 232)">${p('M120 232 Q96 140 120 104 Q144 140 120 232Z', i % 2 ? '#8a3f22' : '#a8552d')}${e(120, 124, 8, 13, '#f6b03c')}${e(120, 126, 4, 7, '#1fa39c')}</g>`; }).join('');
     const letra = (x, y, t, col, rot) => `<text x="${x}" y="${y}" transform="rotate(${rot} ${x} ${y})" fill="${col}" font-family="Grandstander,sans-serif" font-weight="800" font-size="19">${t}</text>`;
-    return `<svg class="pj" viewBox="0 0 240 340">${sombra(120, 52)}
+    return `<svg class="pj gua" viewBox="0 0 240 340">${sombra(120, 52)}
       ${g('cola', 120, 232, plumas)}
-      ${l('M106 290 V322 M136 290 V322', '#e08a2e', 8)}${l('M92 328 L106 320 L118 328 M122 328 L136 320 L150 328', '#e08a2e', 7)}
+      ${g('pierna pierna-i', 106, 286, l('M106 290 V322', '#e08a2e', 8) + l('M92 328 L106 320 L118 328', '#e08a2e', 7))}${g('pierna pierna-d', 136, 286, l('M136 290 V322', '#e08a2e', 8) + l('M122 328 L136 320 L150 328', '#e08a2e', 7))}
       ${g('cuerpo', 120, 290, `
         ${e(120, 236, 50, 60, '#4d2a21')}
         ${p('M76 206 Q92 188 108 190 L116 288 Q86 288 74 262Z', '#2f5fc4') + p('M164 206 Q148 188 132 190 L124 288 Q154 288 166 262Z', '#254c9f')}
         ${letra(84, 228, 'A', '#ffd166', -8) + letra(92, 258, 'ñ', '#fff', 6) + letra(138, 230, 'e', '#fff', 8) + letra(136, 262, 'B', '#ffd166', -6)}
         ${g('brazo brazo-i', 78, 212, p('M82 204 Q48 222 52 268 Q74 262 88 232Z', '#6b3a2a'))}
-        ${g('brazo brazo-d', 162, 212, p('M158 204 Q192 222 188 262 Q166 258 152 232Z', '#6b3a2a') + l('M178 266 q8 -12 18 0', '#5b3420', 4) + r(166, 266, 42, 30, 5, '#8a5a2c') + r(182, 276, 10, 8, 2, '#f6b03c') + p('M170 266 l4 -12 l14 3 l-1 9Z', '#fff'))}
+        ${g('brazo brazo-d', 162, 212, p('M158 204 Q192 222 188 262 Q166 258 152 232Z', '#6b3a2a') + `<g class="portafolio">${l('M178 266 q8 -12 18 0', '#5b3420', 4) + r(166, 266, 42, 30, 5, '#8a5a2c') + r(182, 276, 10, 8, 2, '#f6b03c') + p('M170 266 l4 -12 l14 3 l-1 9Z', '#fff')}</g>`)}
         ${g('cabeza', 120, 194, `
           ${p('M104 200 Q100 150 106 130 H134 Q140 150 136 200Z', '#4d9ed0') + p('M126 130 H134 Q140 150 136 200 H126Z', '#3784b5')}
           ${e(120, 112, 35, 34, '#5cb3e4')}

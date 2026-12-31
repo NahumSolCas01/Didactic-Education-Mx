@@ -29,9 +29,16 @@
 .leo.apunta-i .brazo-i .dedos, .leo.apunta-d .brazo-d .dedos { opacity: 0; }
 .leo .cabeza { transform: rotate(var(--cab, 0deg)); }
 .leo .cejas { transition: transform .3s; transform: translateY(var(--cej, 0)); }
-.camina .leo .pierna-i { animation: paso .42s ease-in-out infinite alternate; }
-.camina .leo .pierna-d { animation: paso .42s ease-in-out infinite alternate-reverse; }
-.camina .leo .cuerpo { animation: bote .42s ease-in-out infinite alternate; }
+.camina .pj .pierna-i { animation: paso .42s ease-in-out infinite alternate; }
+.camina .pj .pierna-d { animation: paso .42s ease-in-out infinite alternate-reverse; }
+.camina .pj .cuerpo { animation: bote .42s ease-in-out infinite alternate; }
+
+/* Profesor Guajardo: las alas también señalan */
+.gua .brazo-i { transform: rotate(var(--bi, 0deg)); }
+.gua .brazo-d { transform: rotate(var(--bd, 0deg)); }
+.gua .cabeza { transform: rotate(var(--cab, 0deg)); }
+.gua .portafolio { transition: opacity .2s; }
+.gua.apunta-d .portafolio { opacity: 0; }
 
 @keyframes respirar { 50% { transform: scale(1.012, .985); } }
 @keyframes parpadeo { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.08); } }
