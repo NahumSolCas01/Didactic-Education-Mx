@@ -1,6 +1,6 @@
 # Diseño del proyecto
 
-Estado: **definición**. Todavía no hay código. Los nombres de personajes son provisionales.
+Estado: **prototipo** (etapa 1). Los nombres de personajes son provisionales.
 
 ## 1. Qué es
 
