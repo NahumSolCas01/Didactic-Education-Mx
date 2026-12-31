@@ -1,8 +1,9 @@
 /* Materias, frases de presentación y lecciones de 1.º */
 window.MATERIAS = [
-  { id: 'mat', n: 'Matemáticas', color: '#f6b03c', quien: 'Maestro Leonardo', hola: '¡Ajá! Soy el Maestro Leonardo. ¡Tengo una máquina a medio armar y me faltan números!',
+  { id: 'mat', ruta: 'matematicas', n: 'Matemáticas', color: '#f6b03c', quien: 'Maestro Leonardo', hola: '¡Ajá! Soy el Maestro Leonardo. ¡Tengo una máquina a medio armar y me faltan números!',
     lecciones: [['sumar', 'Sumar: juntar y agregar'], ['', 'Contar hasta 20'], ['', 'Restar: quitar y comparar'], ['', 'Figuras y tangram'], ['', 'Antes, después, ayer y mañana'], ['', 'Contar hasta 120']] },
-  { id: 'esp', n: 'Español', color: '#8fb6ff', quien: 'Profesor Guajardo', hola: 'Soy el Profesor Guajardo, y vengo a decir unas palabras… ¡si es que las encuentro en mi portafolio!' },
+  { id: 'esp', ruta: 'espanol', n: 'Español', color: '#8fb6ff', quien: 'Profesor Guajardo', hola: 'Soy el Profesor Guajardo, y vengo a decir unas palabras… ¡si es que las encuentro en mi portafolio!',
+    lecciones: [['vocales', 'Las vocales y sus sonidos'], ['', 'Mi nombre'], ['', 'Leer de izquierda a derecha'], ['', 'Describir cosas'], ['', 'Letreros y avisos'], ['', 'Rimas y trabalenguas']] },
   { id: 'nat', n: 'Ciencias Naturales', color: '#8ddb94', quien: 'Vera, Nico y Axo', hola: '¡Somos Vera y Nico! Y el de la cubeta es Axo. ¡Siempre tiene una pregunta!' },
   { id: 'geo', n: 'Geografía', color: '#7fd0ea', quien: 'Don Tlacuache', hola: 'Yo soy Don Tlacuache. Conozco cada vereda, y con gusto camino contigo.' },
   { id: 'his', n: 'Historia', color: '#ffab6b', quien: 'Itzel Raíces', hola: '¡Hola! Soy Itzel. ¡Mira, mira! Cada objeto viejo guarda una historia. ¡Hasta los de tu casa!' },

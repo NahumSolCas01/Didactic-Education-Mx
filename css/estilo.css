@@ -59,7 +59,7 @@ header h1 { flex: 1; color: #fff; font-size: clamp(30px, 4.6vw, 54px); }
 .escena { position: relative; overflow: hidden; display: block; } .escena > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .quien { position: absolute; inset: 8% 0 2%; display: flex; justify-content: center; }
 .materia strong { font: 800 clamp(20px, 2vw, 27px)/1.1 Grandstander, sans-serif; padding: 11px 6px 0; } .materia small { font-size: 16px; padding: 0 6px; }
-.materia.mat small { color: #a3184f; font-weight: 700; }
+.materia.lista small { color: #a3184f; font-weight: 700; }
 .v-anio .globo { position: fixed !important; bottom: 20px; }
 
 /* ---------- Materia ---------- */
@@ -73,7 +73,7 @@ header h1 { flex: 1; color: #fff; font-size: clamp(30px, 4.6vw, 54px); }
 /* ---------- Lección ---------- */
 .v-leccion { height: 100%; height: 100dvh; display: grid !important; grid-template-rows: auto minmax(0, 1fr) auto; }
 .barra-lec { padding-bottom: 6px; } .camino { flex: 1; list-style: none; display: flex; justify-content: center; gap: clamp(4px, 1vw, 12px); margin: 0; padding: 0; }
-.camino li { background: #4c1a2b; color: #fff; border-radius: 20px; padding: 5px 15px; font-weight: 700; font-size: 16px; } .camino .hecho { background: #2bb3ad; color: #06282a; } .camino .aqui { background: var(--mango); color: var(--tinta); }
+.camino li { background: var(--hondo, #4c1a2b); color: #fff; border-radius: 20px; padding: 5px 15px; font-weight: 700; font-size: 16px; } .camino .hecho { background: #2bb3ad; color: #06282a; } .camino .aqui { background: var(--mango); color: var(--tinta); }
 .tablero { background: #fffdf6; width: min(860px, 100% - 74vh); min-width: min(500px, 100% - 32px); margin: 4px auto clamp(8px, 2vh, 20px); border-radius: 6px; box-shadow: 0 0 0 10px #c98a4b, 0 0 0 14px #8a5426, 0 14px 0 8px rgba(40, 8, 20, .45); padding: clamp(8px, 2vh, 20px) 34px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(6px, 1.8vh, 18px); overflow: hidden; }
 .maestro { position: absolute !important; bottom: 92px; height: min(52vh, 540px); left: max(-6px, calc(50% - 430px - 34vh)); transition: left 1.2s ease-in-out; pointer-events: none; z-index: 3 !important; }
 .maestro[data-lado=d] { left: min(calc(100% - 39vh), calc(50% + 430px - 5vh)); } .maestro-in { height: 100%; }
@@ -119,3 +119,25 @@ header h1 { flex: 1; color: #fff; font-size: clamp(30px, 4.6vw, 54px); }
   .v-leccion header { padding: 6px 14px 2px; } .redondo { width: 44px; height: 44px; } .dialogo { min-height: 58px; padding-block: 5px; } .dialogo p { font-size: 17px; } .maestro { bottom: 56px; height: 50vh; } .tablero { padding-block: 5px; gap: 4px; } .opciones { gap: 9px; } .puntos { display: none; } .op { padding: 2px 16px; } .taller-p { gap: 4px 12px; } .maq { height: 74px; } .piezas { grid-template-columns: repeat(10, 44px); gap: 0; min-height: 46px; } .taller-p .grande { padding: 9px 26px 6px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition-duration: .01s !important; } .papelitos { display: none; } }
+
+/* ---------- Español ---------- */
+.m-esp { --hondo: #142a5e; }
+.m-esp .plano, .m-esp .tablero { box-shadow: 5px 7px 0 rgba(8, 18, 48, .5); } .m-esp .plano { background: #dce7ff; } .m-esp .plano[data-l] { background: var(--mango); }
+.m-esp .tablero { box-shadow: 0 0 0 10px #e3a860, 0 0 0 14px #a56a32, 0 14px 0 8px rgba(8, 18, 48, .45); }
+.m-esp .dialogo { box-shadow: 0 -6px 0 rgba(8, 18, 48, .35); }
+.fila-v { display: flex; justify-content: center; gap: clamp(5px, 1vw, 12px); }
+.voc { width: min(9.5vh, 72px, 14vw); aspect-ratio: 1; border-radius: 14px; background: #e4e8f1; color: transparent; font: 800 min(6.4vh, 48px, 9vw)/1 Grandstander, sans-serif; display: grid; place-items: center; padding-top: .1em; }
+.voc.ya, .piezas-v .voc { background: var(--v); color: var(--tinta); } .voc.aqui { outline: 5px solid var(--tinta); }
+.voc.tocable { background: var(--v); color: var(--tinta); animation: late 1.1s ease-in-out infinite; } .voc.contado { animation: pop .3s; background: var(--v); color: var(--tinta); }
+.ficha { display: flex; align-items: center; justify-content: center; gap: clamp(12px, 3vw, 36px); }
+.ficha .letra { font: 800 min(20vh, 150px, 27vw)/1 Grandstander, sans-serif; background: var(--v); border-radius: 24px; padding: .16em .2em .04em; animation: pop .3s; }
+.dib { height: min(24vh, 180px); aspect-ratio: 1; } .dib svg { width: 100%; height: 100%; display: block; }
+.palabra { display: flex; justify-content: center; gap: .06em; font: 800 min(12vh, 88px, 15vw)/1.1 Grandstander, sans-serif; } .palabra i { font-style: normal; } .palabra .v { color: #c2286a; }
+.palabra .hueco-v { min-width: .82em; border-radius: .14em; background: #dfe6f7; border-bottom: .07em solid #6b7ba6; text-align: center; color: #6b7ba6; } .palabra .hueco-v.turno { background: #ffe3a1; border-color: #c2286a; } .palabra .hueco-v.lleno { background: none; border-color: transparent; color: #c2286a; animation: pop .3s; }
+.palabra.larga { font-size: min(11vh, 74px, 10.4vw); gap: 2px; } .palabra.larga button { font: inherit; background: #dfe6f7; border-radius: .16em; padding: .42em .06em .3em; min-width: .74em; } .palabra.larga .contado { background: #ffcf6b; color: #8f1650; } .palabra.larga .no { animation: no .4s; }
+.op .solo { font-size: clamp(42px, 8vh, 68px) !important; line-height: 1.15 !important; }
+.piezas-v { display: flex; gap: clamp(6px, 1.2vw, 14px); justify-content: center; } .piezas-v .voc { touch-action: none; cursor: grab; box-shadow: 0 5px 0 rgba(29, 36, 51, .35); } .piezas-v .pista { animation: late .8s ease-in-out infinite; }
+.pluma-o { width: min(330px, 74%); }
+@media (max-width: 600px) { .ficha { gap: 12px; } .dib { height: min(17vh, 140px); } .ficha .letra { font-size: 23vw; } }
+@media (max-height: 520px) and (min-aspect-ratio: 1/1) { .dib { height: 25vh; } .voc { width: 46px; font-size: 32px; } .op .solo { font-size: 32px !important; } .palabra { font-size: 46px; } .conjunto { flex-direction: row !important; gap: 20px !important; } }
+.conjunto { display: flex; flex-direction: column; align-items: center; gap: clamp(4px, 1.4vh, 14px); }

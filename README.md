@@ -6,7 +6,7 @@ Plataforma interactiva para que niñas y niños de primaria en México repasen l
 
 - Menú principal con los seis años y todos los personajes.
 - Menú de 1.º con las ocho materias.
-- Una lección completa de Matemáticas: *Sumar: juntar y agregar*.
+- Dos lecciones completas: *Sumar: juntar y agregar* (Matemáticas) y *Las vocales y sus sonidos* (Español).
 
 Lo demás aparece como «Muy pronto».
 
@@ -23,7 +23,9 @@ El avance se guarda solo en el dispositivo. La voz es la del propio equipo; si n
 |---|---|
 | `js/personajes.js` | Dibujos de los personajes |
 | `js/escenarios.js` | Fondos y objetos |
-| `js/leccion.js` | Motor de la lección y contenido de sumas |
+| `js/leccion.js` | Motor común de las lecciones |
+| `js/lecciones/` | Contenido de cada lección, un archivo por lección |
+| `js/dibujos.js` | Dibujos de palabras y fondo de Español |
 | `js/app.js` | Menús y navegación |
 | `js/voz.js` | Voz y sonidos |
 | `js/datos.js` | Materias, frases y avance |
