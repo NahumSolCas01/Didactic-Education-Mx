@@ -1,5 +1,7 @@
 # Didactic Education Mx
 
+## [▶ Abrir en el navegador](https://nahumsolcas01.github.io/Didactic-Education-Mx/)
+
 Plataforma interactiva para que niñas y niños de primaria en México repasen lo que ven en clase, con un personaje original por materia. El diseño completo está en [docs/DISENO.md](docs/DISENO.md).
 
 ## Qué incluye el prototipo
@@ -13,7 +15,8 @@ Lo demás aparece como «Muy pronto».
 ## Cómo abrirlo
 
 - **Sin internet:** descarga el repositorio (Code → Download ZIP), descomprímelo y abre `index.html` con doble clic.
-- **En línea:** es una página estática, lista para GitHub Pages. Tras la primera visita queda guardada y funciona sin internet.
+- **En línea:** abre https://nahumsolcas01.github.io/Didactic-Education-Mx/. Se actualiza con cada cambio en `main`. Tras la primera visita queda guardada y funciona sin internet.
+- **iPhone y iPad:** abre el enlace en Safari y elige Compartir → Agregar a inicio.
 
 El avance se guarda solo en el dispositivo. La voz es la del propio equipo; si no tiene voz en español, la lección avanza con texto.
 
