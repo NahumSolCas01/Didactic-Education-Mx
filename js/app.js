@@ -1,4 +1,4 @@
-/* Menús y navegación. Vistas: #inicio, #primero, una por materia (#matematicas, #espanol) y una por lección (#sumar, #vocales) */
+/* Menús y navegación. Vistas: #inicio, #primero, una por materia (#matematicas, #espanol) y una por lección (#sumar, #vocales), más #quiz y #quiz-esp */
 (function () {
   const app = document.getElementById('app'); let lec = null, ultimoPuntero = 'mouse';
   const I = {
@@ -60,11 +60,24 @@
 
   function primero() {
     app.className = 'v-anio'; const hechas = Avance.leer();
-    app.innerHTML = `<header><button class="redondo" id="atras" aria-label="Volver al inicio">${icono('atras')}</button><h1>Primer año</h1>${botonVoz()}</header>
+    app.innerHTML = `<header><button class="redondo" id="atras" aria-label="Volver al inicio">${icono('atras')}</button><h1>Primer año</h1><button class="a-quiz">Quiz por materia</button>${botonVoz()}</header>
       <div class="materias">${M.map(m => { const n = Object.keys(hechas).filter(k => k.startsWith(m.id + '-') && hechas[k].hecha).length;
         return `<button class="materia ${m.id} ${m.ruta ? 'lista' : ''}" data-m="${m.id}" style="--c:${m.color}"><span class="escena">${Escenarios.miniatura(m.id)}<span class="quien">${Personajes[m.id]()}</span></span><strong>${m.n}</strong><small>${m.lecciones ? (n ? `${n} de ${m.lecciones.length} lecciones` : '¡Empieza aquí!') : 'Muy pronto'}</small></button>`; }).join('')}</div><div class="globo" role="status"></div>`;
-    app.querySelector('#atras').onclick = () => ir('inicio');
+    app.querySelector('#atras').onclick = () => ir('inicio'); app.querySelector('.a-quiz').onclick = () => ir('quiz');
     app.querySelectorAll('.materia').forEach(b => { b.onclick = () => { const m = M.find(x => x.id === b.dataset.m); m.ruta ? ir(m.ruta) : saluda(b, m); }; });
+    ponVoz();
+  }
+
+  /* Un quiz de 10 preguntas por materia, con las lecciones ya terminadas */
+  const terminadas = m => { const a = Avance.leer(); return (m.lecciones || []).filter(l => l[0] && (a[m.id + '-' + l[0]] || {}).hecha).length; };
+  function abreQuiz(el, m) { if (terminadas(m)) ir('quiz-' + m.id); else saluda(el, { ...m, hola: m.ruta ? 'Primero termina una lección conmigo. ¡Después jugamos al quiz!' : 'Mi quiz todavía se está preparando. ¡Vuelve pronto!' }); }
+  function quizzes() {
+    app.className = 'v-anio v-quiz'; const a = Avance.leer();
+    app.innerHTML = `<header><button class="redondo" id="atras" aria-label="Volver a primer año">${icono('atras')}</button><h1>Quiz de primer año</h1>${botonVoz()}</header>
+      <div class="materias">${M.map(m => { const n = terminadas(m), z = a['quiz-' + m.id];
+        return `<button class="materia ${m.id} ${n ? 'lista' : ''}" data-m="${m.id}" style="--c:${m.color}"><span class="escena">${Escenarios.miniatura(m.id)}<span class="quien">${Personajes[m.id]()}</span></span><strong>${m.n}</strong><small>${n ? (z ? (z.aciertos === 10 ? '¡Dominado! Juega otra vez' : 'Juega otra vez') : '10 preguntas') : m.ruta ? 'Termina una lección' : 'Muy pronto'}</small></button>`; }).join('')}</div><div class="globo" role="status"></div>`;
+    app.querySelector('#atras').onclick = () => ir('primero');
+    app.querySelectorAll('.materia').forEach(b => { b.onclick = () => abreQuiz(b, M.find(x => x.id === b.dataset.m)); });
     ponVoz();
   }
 
@@ -73,10 +86,10 @@
     app.className = 'v-materia m-' + m.id; const av = Avance.leer();
     const sello = a => a.hecha ? `<em>${a.repasar && a.repasar.length ? 'Terminada · para repasar' : a.reto ? 'Terminada · reto ganado' : '¡Terminada!'}</em>` : '<em class="ya">Empezar</em>';
     app.innerHTML = `<div class="fondo">${FONDO[m.id]()}</div>
-      <header><button class="redondo" id="atras" aria-label="Volver a las materias">${icono('atras')}</button><h1>${m.n}</h1>${botonVoz()}</header>
+      <header><button class="redondo" id="atras" aria-label="Volver a las materias">${icono('atras')}</button><h1>${m.n}</h1><button class="a-quiz">Quiz</button>${botonVoz()}</header>
       <div class="lecciones">${m.lecciones.map(([id, n]) => `<button class="plano" ${id ? `data-l="${id}"` : 'disabled'}><strong>${n}</strong>${id ? sello(av[m.id + '-' + id] || {}) : '<em>Muy pronto</em>'}</button>`).join('')}</div>
       <div class="globo" role="status"></div><button class="figura ${m.id}" aria-label="${m.quien}">${Personajes[m.id]()}</button>`;
-    app.querySelector('#atras').onclick = () => ir('primero');
+    app.querySelector('#atras').onclick = () => ir('primero'); app.querySelector('.a-quiz').onclick = () => abreQuiz(app.querySelector('.figura'), m);
     app.querySelectorAll('[data-l]').forEach(b => { b.onclick = () => ir(b.dataset.l); });
     app.querySelector('.figura').onclick = e => saluda(e.currentTarget, m);
     ponVoz();
@@ -89,7 +102,8 @@
   function ruta() {
     if (lec) { lec.cerrar(); lec = null; } cierraGlobo = null; Voz.callar();
     const v = location.hash.slice(1), m = M.find(x => x.ruta === v);
-    if (v === 'primero') primero(); else if (m) materia(m); else if (Object.hasOwn(Lecciones, v)) leccion(v); else inicio();
+    const z = M.find(x => 'quiz-' + x.id === v);
+    if (v === 'primero') primero(); else if (v === 'quiz' || (z && !terminadas(z))) quizzes(); else if (z) { app.className = 'v-leccion m-' + z.id; lec = quizDe(z, app, () => ir('quiz')); lec.correr(); } else if (m) materia(m); else if (Object.hasOwn(Lecciones, v)) leccion(v); else inicio();
     scrollTo(0, 0);
   }
   addEventListener('hashchange', ruta);
