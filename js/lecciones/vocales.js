@@ -13,10 +13,6 @@
       casi: 'Casi, casi. Yo también me enredo, ¡y eso que soy profesor!', invita: '¿Quieres un reto? Hay una palabra muy presumida que esconde algo. Si no, también está muy bien.',
       geo: { alto: 340, i: 78, d: 162, y: 212 }
     };
-    constructor(...x) { super(...x); this.usadas = new Set(); }
-    /* Elige al azar sin repetir hasta agotar la lista */
-    nueva(l) { let libres = l.filter(x => !this.usadas.has(x)); if (!libres.length) { l.forEach(x => this.usadas.delete(x)); libres = l; } const p = libres[azar(0, libres.length - 1)]; this.usadas.add(p); return p; }
-
     /* --- el tablero --- */
     fila(ya = 0) { return `<div class="fila-v">${V.map((v, i) => `<button class="voc ${i < ya ? 'ya' : ''}" data-v="${v}" tabindex="-1" style="--v:${COLOR[v]}" aria-label="Letra ${v}">${v}</button>`).join('')}</div>`; }
     ficha(v, ya) { this.t.innerHTML = `${this.fila(ya)}<div class="ficha"><span class="letra" style="--v:${COLOR[v]}">${v.toUpperCase()}${v}</span><span class="dib">${dibujo(DE[v])}</span></div>${this.palabra(DE[v], { solo: 0 })}`; }
@@ -26,19 +22,6 @@
     }
     conPalabra(p, o) { this.t.innerHTML = `<div class="conjunto"><span class="dib">${dibujo(p)}</span>${this.palabra(p, o)}</div>`; }
     opciones(r) { return [r, ...revuelve(V.filter(v => v !== r)).slice(0, 3)].sort().map(v => [v, `<b class="solo">${v}</b>`]); }
-    /* El niño toca cada elemento y el profesor lo dice */
-    tocar(els, decir) {
-      els.forEach(x => { x.tabIndex = 0; x.classList.add('tocable'); }); let faltan = els.length;
-      return this.w(new Promise(res => {
-        const ya = x => {
-          const nuevo = x.classList.contains('tocable'); x.classList.remove('tocable', 'contado'); void x.offsetWidth; x.classList.add('contado');
-          if (nuevo) { faltan--; Voz.toc(els.length - faltan); } this.apunta(x);
-          const s = decir(x); this.texto.textContent = s; Voz.hablar(s).then(() => { if (!faltan) res(); });
-        };
-        els.forEach(x => { x.onclick = () => ya(x); });
-        this.prisa = () => { const x = els.find(y => y.classList.contains('tocable')); x ? ya(x) : Voz.callar(); };
-      }));
-    }
     async juntos(q) {
       this.explica(); this.t.innerHTML = this.fila(5) + `<div class="conjunto"><span class="dib">${dibujo(q.p)}</span>${this.palabra(q.p, { solo: q.pos })}</div>`;
       await this.di(`La resolvemos juntos. ${cap(q.p)}. Toca las letras y busca la ${q.r}.`);
